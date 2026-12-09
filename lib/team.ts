@@ -18,7 +18,7 @@ export const team: TeamMember[] = [
   { name: "Hege Hersæther", role: "Driftsleder", email: "hege@elba.no", image: AVATAR },
   { name: "Adrian Myrvold", role: "Logistikk og salg", email: "adrian@elba.no", image: AVATAR },
   { name: "H. Isak Vilmundarson", role: "Prosjektleder", email: "isak@elba.no", image: AVATAR },
-  { name: "Christoffer Iversen", role: "Senior montør", email: "christoffer@elba.no", phone: "776 4836", image: AVATAR },
+  { name: "Christoffer Iversen", role: "Senior montør", email: "christoffer@elba.no", image: AVATAR },
   { name: "Sondre Hovde Bamrud", role: "Senior montør", email: "sondre@elba.no", image: AVATAR },
   { name: "Mantas Jokubaitis", role: "Junior montør", image: AVATAR },
   { name: "Simen Kvernstad", role: "Junior montør", image: AVATAR },
