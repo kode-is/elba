@@ -10,7 +10,8 @@ type TeamGridProps = {
  * "Vårt team" card grid (docs/scrape/om-oss.json blocks 28-64,
  * docs/reference/om-oss.desktop.jpg / .mobile.jpg): a landscape photo card
  * with a bottom-anchored dark gradient carrying the name, role, email
- * (mailto, when known) and — for Christoffer Iversen only — a phone (tel). Same
+ * (mailto, when known) and a phone (tel, when given — none is today; the
+ * scraped number on Christoffer Iversen's card was wrong and was removed). Same
  * image+gradient+bottom-text-block shape as IndustryGrid's photo cards, one
  * column on mobile and three on desktop per the reference screenshots.
  */
