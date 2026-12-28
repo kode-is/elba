@@ -125,3 +125,47 @@ export function HandshakeIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** /brannslukking "ABC-pulver": a nozzle throwing a fan of powder. */
+export function PowderIcon({ className }: IconProps) {
+  return (
+    <svg {...ICON_PROPS} className={className}>
+      <path d="M2.5 9.5h4l2.5-2v9l-2.5-2h-4z" />
+      <g fill="currentColor" stroke="none">
+        <circle cx="12.2" cy="12" r="1" />
+        <circle cx="15.2" cy="9.2" r="1" />
+        <circle cx="15.2" cy="14.8" r="1" />
+        <circle cx="18" cy="12" r="1" />
+        <circle cx="18.8" cy="6.4" r="1" />
+        <circle cx="18.8" cy="17.6" r="1" />
+        <circle cx="21.3" cy="9.4" r="1" />
+        <circle cx="21.3" cy="14.6" r="1" />
+      </g>
+    </svg>
+  );
+}
+
+/** /brannslukking "Rent slukkemiddel": a drop turning to gas. */
+export function GasIcon({ className }: IconProps) {
+  return (
+    <svg {...ICON_PROPS} className={className}>
+      <path d="M8 4.5c2.6 3.3 4.5 5.8 4.5 8.4a4.5 4.5 0 01-9 0C3.5 10.3 5.4 7.8 8 4.5z" />
+      <path d="M15.5 8.5c1.7-1.600 3.3 1.600 5 0" />
+      <path d="M15.5 13c1.7-1.600 3.3 1.600 5 0" />
+      <path d="M12.5 19.5c1.330-1.600 2.670 1.600 4 0s2.670 1.600 4 0" />
+    </svg>
+  );
+}
+
+/** /brannslukking "Fluorfritt skum": bubbles lying as a film over a liquid. */
+export function FoamIcon({ className }: IconProps) {
+  return (
+    <svg {...ICON_PROPS} className={className}>
+      <circle cx="7" cy="12" r="3.5" />
+      <circle cx="13.5" cy="9" r="4" />
+      <circle cx="18.5" cy="13.5" r="2.5" />
+      <circle cx="7.5" cy="5" r="1.3" />
+      <path d="M3 19.5c1.5-1.600 3 1.600 4.5 0s3 1.600 4.5 0 3 1.600 4.5 0 3 1.600 4.5 0" />
+    </svg>
+  );
+}

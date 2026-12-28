@@ -31,13 +31,13 @@ export const PAGE_META = {
   "/tjenester": {
     title: "Tjenester – sentralsmøring for anlegg og industri | ELBA",
     description:
-      "ELBA dimensjonerer, leverer, monterer og servicerer sentralsmøreanlegg for anleggsmaskiner og norsk industri. Send en forespørsel og få fast pris.",
+      "ELBA dimensjonerer, leverer, monterer og servicerer sentralsmøreanlegg for anleggsmaskiner og norsk industri, i tillegg til flowmetere fra Kytola og automatisk brannslukking fra Protega. Send en forespørsel og få fast pris.",
     path: "/tjenester",
   },
   "/anlegg": {
     title: "Sentralsmøring til anleggsmaskiner | ELBA",
     description:
-      "Sentralsmøreanlegg til gravemaskiner, hjullastere, dumpere og annet anleggsutstyr. Modelltilpasset for nye maskiner og ettermontering, med digital overvåking og komplette kit til forhandlere.",
+      "Progressiv sentralsmøring for gravemaskiner, hjullastere og dumpere, på nye maskiner og som ettermontering. Fordelerne gir hvert smørepunkt sin dose mens maskinen går. Levert og montert av ELBA.",
     path: "/anlegg",
   },
   "/industri": {
@@ -46,11 +46,29 @@ export const PAGE_META = {
       `Skreddersydde smøresystemer for norsk industri fra en partner med over ${yearsInBusiness} års erfaring: digital overvåking, service- og tilstandsrapporter og tilpassede serviceavtaler for høy oppetid.`,
     path: "/industri",
   },
+  "/brannslukking": {
+    title: "Automatisk brannslukking fra Protega for maskiner | ELBA",
+    description:
+      "ELBA leverer og monterer automatisk brannslukking fra Protega Solutions for anleggsmaskiner, landbruk, gjenvinning, transport, maritim og industri. Utløses mekanisk og beskytter døgnet rundt.",
+    path: "/brannslukking",
+  },
+  "/flowmetere": {
+    title: "Kytola flowmetere for vann, olje og andre væsker | ELBA",
+    description:
+      "ELBA leverer, monterer og servicerer flowmetere fra Kytola Instruments for tetningsvann, kjølevann, olje og andre væsker. Målere med variabelt areal, ovalhjul og alarm for papir, metall og prosessindustri.",
+    path: "/flowmetere",
+  },
   "/etikk-og-ansvar": {
     title: "Etikk og ansvar | ELBA",
     description:
       "ELBAs etiske retningslinjer, varsling, miljø og leverandørkrav – basert på FNs Global Compact og ILOs kjernekonvensjoner.",
     path: "/etikk-og-ansvar",
+  },
+  "/jobb-hos-oss": {
+    title: "Jobb hos oss – montør i sentralsmøring | ELBA",
+    description:
+      "Bli montør i ELBA: montering av sentralsmøreanlegg på anleggsmaskiner og service i industrien, med over 200 montasjer i året. Fagbrev er et pluss, ikke et krav. Søk på to minutter.",
+    path: "/jobb-hos-oss",
   },
   "/kontakt-oss": {
     title: "Kontakt ELBA – sentralsmøring i Vestfossen",

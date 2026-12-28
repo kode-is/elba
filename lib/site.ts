@@ -58,6 +58,10 @@ export const servicesMenu = {
     [
       { text: "Anlegg", href: "/anlegg" },
       { text: "Industri", href: "/industri" },
+      // Protega Solutions fire suppression — new service, not on live.
+      { text: "Brannslukking", href: "/brannslukking" },
+      // Kytola Instruments flow meters and oil-lubrication monitoring — not on live.
+      { text: "Flowmetere", href: "/flowmetere" },
     ],
   ],
 } as const;
@@ -72,6 +76,7 @@ export const footerColumns = [
       { text: "Tjenester", href: "/tjenester" },
       { text: "Produkter", href: "/produkter" },
       { text: "Etikk og ansvar", href: "/etikk-og-ansvar" },
+      { text: "Jobb hos oss", href: "/jobb-hos-oss" },
     ],
   },
 ] as const;

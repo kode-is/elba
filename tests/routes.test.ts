@@ -7,8 +7,8 @@ describe("lib/routes ROUTES", () => {
     expect(ROUTES).toEqual(SCRIPT_ROUTES);
   });
 
-  it("has 26 entries including /404", () => {
-    expect(ROUTES).toHaveLength(26);
+  it("has 29 entries including /404", () => {
+    expect(ROUTES).toHaveLength(29);
     expect(ROUTES).toContain("/404");
   });
 

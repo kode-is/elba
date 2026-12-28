@@ -8,15 +8,15 @@ describe("site navigation", () => {
     expect(nav.find((n) => n.text === "Produkter")?.href).toBe("/produkter");
     expect(navCta).toEqual({ text: "Kontakt oss", href: "/kontakt-oss" });
   });
-  it("Tjenester panel lists Anlegg and Industri — Produkter is its own nav item", () => {
+  it("Tjenester panel lists Anlegg, Industri, Brannslukking and Flowmetere — Produkter is its own nav item", () => {
     expect(servicesMenu.heading).toBe("Tjenester");
     expect(servicesMenu.description).toBe("Utforsk løsninger tilpasset din bransje og bruk");
-    expect(servicesMenu.columns.flat().map((l) => l.href)).toEqual(["/anlegg", "/industri"]);
+    expect(servicesMenu.columns.flat().map((l) => l.href)).toEqual(["/anlegg", "/industri", "/brannslukking", "/flowmetere"]);
   });
-  it("footer Selskapet column links to the six pages, Artikler fixed", () => {
+  it("footer Selskapet column links to the seven pages, Artikler fixed", () => {
     const links = footerColumns[0].links;
     expect(footerColumns[0].heading).toBe("Selskapet");
-    expect(links.map((l) => l.text)).toEqual(["Hjem", "Om oss", "Artikler", "Tjenester", "Produkter", "Etikk og ansvar"]);
+    expect(links.map((l) => l.text)).toEqual(["Hjem", "Om oss", "Artikler", "Tjenester", "Produkter", "Etikk og ansvar", "Jobb hos oss"]);
     expect(links.find((l) => l.text === "Artikler")?.href).toBe("/artikler");
     for (const l of links) expect(ROUTES).toContain(l.href);
   });

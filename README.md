@@ -42,7 +42,7 @@ npm run verify -- / /kontakt-oss        # only the listed routes
 
 Output per route is `OK`, or a diff of `missing` (text present live but not locally)
 and `extra` (text present locally but not live). The full per-route diff is written
-to `docs/verify-report.md` (gitignored). `missing=0` on all 26 routes is the bar;
+to `docs/verify-report.md` (gitignored). `missing=0` on all 29 routes is the bar;
 the `extra` lines are the approved additions listed in `docs/handover.md`.
 
 ## Measuring typography and colour against live
@@ -96,6 +96,6 @@ Figtree and Inter come from `next/font/google` instead.
 ## Routes
 
 `scripts/routes.mjs` (and its TypeScript mirror `lib/routes.ts`, kept identical
-by `tests/routes.test.ts`) is the single list of the 26 routes: the seven top
+by `tests/routes.test.ts`) is the single list of the 29 routes: the ten top
 level pages, `/produkter` plus eleven product pages, `/artikler` plus five
 articles, and `/404`. `app/sitemap.ts` emits all of them except `/404`.

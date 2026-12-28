@@ -13,7 +13,8 @@ type SpecTableProps = {
  * rather than the Framer "Table" widget the live site ships (with its own
  * search box, pager and CSV export — see docs/handover.md), wrapped in
  * `overflow-x-auto` so a wide table scrolls within its own box instead of the
- * page. Every colour, size and rule below is measured on the live table
+ * page (and `relative`, or absolutely positioned `sr-only` labels inside it
+ * escape the box and widen the whole page on a phone). Every colour, size and rule below is measured on the live table
  * (docs/measure.txt, Task 11): a 12px-radius white card with no outer border,
  * Inter 15px/1.3 cells in #111, a #f7f7f8 header row closed by a 2px #e0e0e0
  * rule and 1px #e0e0e0 rules between body rows, 12px/16px cell padding, and
@@ -21,7 +22,7 @@ type SpecTableProps = {
  */
 export function SpecTable({ headers, rows, ariaLabelledBy }: SpecTableProps) {
   return (
-    <div className="overflow-x-auto rounded-[12px] bg-white">
+    <div className="relative overflow-x-auto rounded-[12px] bg-white">
       <table
         aria-labelledby={ariaLabelledBy}
         className="w-full min-w-[560px] border-collapse font-ui text-left text-cell"
