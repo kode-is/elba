@@ -28,6 +28,7 @@ const TILES: FeatureTile[] = [
     heading: "Fett inn under arbeid",
     paragraphs: [
       "ELBA leverer og monterer smøreanlegg på gravemaskiner, hjullastere, dumpere og annet anleggsutstyr. Pumpen går mens maskinen er i drift, og fettet kommer inn mens leddene beveger seg.",
+      "Til hydraulikkhammere leverer vi hammersmøring fra BEKA, Hamax, som smører meiselen så lenge hammeren går.",
     ],
   },
   {
@@ -36,7 +37,7 @@ const TILES: FeatureTile[] = [
   },
   {
     type: "image",
-    image: { src: "/images/anlegg/03-497fe191.jpeg", alt: "Fordeler med smørerør montert på en maskin", width: 517, height: 689 },
+    image: { src: "/images/anlegg/03-497fe191.jpeg", alt: "Fordeler med smøreslanger montert på en maskin", width: 517, height: 689 },
   },
   {
     type: "text",
@@ -54,7 +55,7 @@ const TILES: FeatureTile[] = [
   },
   {
     type: "image",
-    image: { src: "/images/anlegg/04-c08775a5.jpeg", alt: "ELBA-montør legger smørerør på en maskin", width: 626, height: 835 },
+    image: { src: "/images/anlegg/04-c08775a5.jpeg", alt: "ELBA-montør legger smøreslanger på en maskin", width: 626, height: 835 },
   },
 ];
 
@@ -320,7 +321,7 @@ export default function Anlegg() {
       <ProtegaBand
         className="pb-16 md:pb-24"
         heading="Brannslukking fra Protega"
-        text="Brann i anleggsmaskiner starter ofte i motorrommet, ved turboen eller i hydraulikken. Vi monterer automatisk brannslukking fra Protega, gjerne i samme verkstedbesøk som sentralsmøringen."
+        text="Brann i anleggsmaskiner starter ofte i motorrommet, ved turboen eller i hydraulikken. Vi monterer automatisk brannslukking fra Protega på de samme maskinene."
         points={["Slukker uten fører til stede", "Ettermonteres på maskinene du har", "Kit til forhandlere"]}
       />
 
