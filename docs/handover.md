@@ -59,10 +59,10 @@ search palette (deviations 6-9 below; spec `docs/superpowers/specs/2026-09-18-pr
    nettkatalogen – ta kontakt`, and the key hints `naviger` / `åpne` / `lukk` /
    `eller / åpner søket`. (Live's own per-table `Search…` box, pager and CSV export are still
    not reproduced — the catalog search on `/produkter` replaces the need.)
-5. **Placeholder team avatar.** All nine team members share the same
-   silhouette placeholder (`/images/om-oss/06-ccdd026b.png`) on live
-   (`lib/team.ts`); real portraits can drop straight into
-   `public/images/om-oss/` and the same `team` array.
+5. **Team portraits.** Live put the same silhouette
+   (`/images/om-oss/06-ccdd026b.png`) on every team member. The cards now show
+   initials instead (see 23); real portraits can drop straight into `image` in
+   `lib/team.ts` whenever Elba supplies them.
 6. **The favicon SVG is a JPEG in an SVG wrapper.** `app/icon.svg` is a
    1280×1280 `<image>` element holding a base64 JPEG (117 KB), which is what
    the brand kit provided. A real vector mark would be smaller and sharper —
@@ -320,6 +320,17 @@ search palette (deviations 6-9 below; spec `docs/superpowers/specs/2026-09-18-pr
     larger original from the Drive photo album (item 7) would sharpen it.
     `npm run verify` will report this route as failing until it is deployed,
     since production has no such page to compare against yet.
+23. **The second 2026-12 preview review (Hlynur, VALA comments 36–40).** All
+    dealt with:
+    - **#36, team cards on `/om-oss`:** the black silhouette every card shared
+      is replaced by initials. There are no portraits of the team in the repo;
+      give a member an `image` in `lib/team.ts` and the card shows it instead.
+    - **#37, `/jobb-hos-oss`:** the list is three short points. "Fagbrev er et
+      pluss, ikke et krav" moved up into the sentence above it.
+    - **#38:** Flowmetere has its own card on `/tjenester` and the home page.
+    - **#39, the pump in the divider drawing:** stirrer and eccentric turn on
+      one vertical shaft, the eccentric drives the plunger in the pump element,
+      the relief valve sits on the element and the line starts there.
 
 ---
 
