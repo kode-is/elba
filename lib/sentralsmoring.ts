@@ -237,12 +237,12 @@ export const FAQ_ITEMS = [
   {
     question: "Hvor ofte smører det, og hvor mye?",
     answer:
-      "Pausetid og smøretid stilles inn etter maskin, antall punkter og hvordan maskinen brukes. Fordeleren låser forholdet mellom punktene, mens pumpens smøretid avgjør hvor mye fett som går ut totalt. Det stiller vi inn ved montering og justerer ved behov.",
+      "Pausetid og smøretid stilles inn etter maskin, antall punkter og hvordan maskinen brukes. På et progressivt anlegg låser fordeleren forholdet mellom punktene, og pumpens smøretid avgjør hvor mye fett som går ut totalt. På enlinje- og tolinjeanlegg er det dosererne som bestemmer mengden til hvert smørepunkt, og de kan byttes ut hvis et punkt trenger mer eller mindre. Vi stiller inn anlegget ved montering og justerer ved behov.",
   },
   {
     question: "Hva skjer hvis et smørepunkt tetter seg?",
     answer:
-      "Fordeleren stopper, og står en sekundærfordeler, stopper også hovedfordeleren. Indikatorstiften står stille, og overtrykksventilen på pumpen slipper ut fett. Uten overvåking må noen se det, så vi anbefaler syklusovervåking som varsler når fordeleren ikke går rundt.",
+      "Det kommer an på anlegget. På et progressivt anlegg stopper fordeleren, og står en sekundærfordeler, stopper også hovedfordeleren. Indikatorstiften står stille, og overtrykksventilen på pumpen slipper ut fett. Vi anbefaler syklusovervåking, som varsler når fordeleren ikke går rundt. På enlinje- og tolinjeanlegg fortsetter smøringen til de andre punktene, og bare det tette punktet står uten fett.",
   },
   {
     question: "Smører dere hydraulikkhammere også?",
@@ -257,11 +257,11 @@ export const FAQ_ITEMS = [
   {
     question: "Hva med vinter og kulde?",
     answer:
-      "Fettet må passe temperaturen og lengden på slangene. Med for stivt fett i kulde kan overtrykksventilen slippe ut fett uten at noe er tett. Vi velger fett og slangedimensjon etter hvor maskinen skal jobbe.",
+      "Fettet må passe temperaturen og lengden på slangene. Med feil type fett i kulde kan overtrykksventilen slippe ut fett uten at noe er tett. Vi velger fett og slangedimensjon etter hvor maskinen skal jobbe.",
   },
   {
     question: "Hva skjer om anlegget får en feil?",
     answer:
-      "Uten overvåking ser du feilen på indikatorstiften og på overtrykksventilen. Med overvåking får føreren eller verkstedet varsel. Vi har deler på lager og hjelper med feilsøkingen.",
+      "På et progressivt anlegg uten overvåking ser du feilen på indikatorstiften og på overtrykksventilen. Med overvåking får føreren eller verkstedet varsel. Vi har deler på lager og hjelper med feilsøkingen.",
   },
 ];
