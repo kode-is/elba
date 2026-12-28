@@ -222,7 +222,7 @@ export const DIVIDER_MODES: Record<DividerMode, { label: string; summary: string
       },
       {
         heading: "Trykket stiger",
-        text: "Overtrykksventilen på pumpen åpner og slipper ut fett, og indikatorstiften står stille. Med overvåking får du varsel når syklusen ikke blir fullført.",
+        text: "Overtrykksventilen på pumpeelementet åpner og slipper ut fett, og indikatorstiften står stille. Med overvåking får du varsel når syklusen ikke blir fullført.",
       },
     ],
   },
@@ -232,7 +232,7 @@ export const FAQ_ITEMS = [
   {
     question: "Smører anlegget når maskinen står?",
     answer:
-      "Nei. Vi kobler styringen til tenningen, så pausetiden telles bare når maskinen er på. Når maskinen er slått av, står også pumpen.",
+      "Nei. Vi kobler styringen til tenningen, så pausetiden telles bare når maskinen er på. Når maskinen er slått av, stopper også pumpen.",
   },
   {
     question: "Hvor ofte smører det, og hvor mye?",

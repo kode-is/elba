@@ -19,7 +19,7 @@ import { DemoControl, DemoStatus, DemoSteps, DemoToggle, useLoopClock, useOnScre
 //
 // In the blocked mode outlet 3 cannot take grease: piston C cannot move, so
 // neither can anything after it. The pressure climbs until the relief valve
-// on the pump opens, and the indicator pin stands still.
+// on the pump element opens, and the indicator pin stands still.
 //
 // Simplified: the displaced grease is drawn going straight to its outlet;
 // in a real block it too is routed past the neighbouring pistons, and the
@@ -41,6 +41,8 @@ const STROKE = X1 - X0 - PISTON;
 const HALF = 16;
 const INLET_X = 300;
 const PORT = { L: 232, R: 368 };
+/** Where the line leaves the pump element. */
+const PUMP_OUT = { x: 204, y: 28 };
 const LETTERS = ["A", "B", "C"];
 
 /** Move k (0-5): which piston, which way, and which outlet it feeds. */
@@ -51,9 +53,9 @@ const smooth = (v: number) => v * v * (3 - 2 * v);
 /** Grease from the pump to the inlet port in the middle of bore `q`. */
 function supply(q: number) {
   const y = BORES[q] - HALF;
-  if (q === 0) return `M120 28 H${INLET_X} V${y}`;
+  if (q === 0) return `M${PUMP_OUT.x} ${PUMP_OUT.y} H${INLET_X} V${y}`;
   const gap = (BORES[q - 1] + HALF + y) / 2;
-  return `M120 28 H${INLET_X} V80 H140 V${gap} H${INLET_X} V${y}`;
+  return `M${PUMP_OUT.x} ${PUMP_OUT.y} H${INLET_X} V80 H140 V${gap} H${INLET_X} V${y}`;
 }
 
 /** From bore `q`'s side port to the end of the next piston that it drives. */
@@ -90,7 +92,9 @@ function stateAt(mode: DividerMode, at: number) {
   const climb = stalled ? Math.min(1, (ms - STALL_MS) / (RELIEF_MS - STALL_MS)) : 0;
   const relief = blocked && ms >= RELIEF_MS ? Math.min(1, (ms - RELIEF_MS) / 1500) : 0;
   const pressure = stalled ? 0.25 + 0.75 * climb : moving ? 0.3 : 0.12;
-  return { move: MOVES[k], moving, progress, pos, stalled, relief, pressure };
+  // How long the pump has run: it stands still while a piston is at its end stop.
+  const run = stalled ? 2 * MOVE_MS + ms - STALL_MS : k * MOVE_MS + Math.min(into, MOVE_MS);
+  return { move: MOVES[k], moving, progress, pos, stalled, relief, pressure, run };
 }
 
 /** A drilled channel: a pale casing (so crossings read as passing over each other) and the bore. */
@@ -100,6 +104,94 @@ function Channel({ d, active, alarm, flow }: { d: string; active: boolean; alarm
       <path d={d} stroke={ILL.steelLight} strokeWidth="9" />
       <path d={d} stroke={active ? (alarm ? ILL.brand : ILL.grease) : ILL.steelMid} strokeWidth="5" />
       {active && flow ? <path d={d} stroke="#ffffff" strokeWidth="2" strokeDasharray="6 42" className="animate-tube-flow" /> : null}
+    </g>
+  );
+}
+
+/**
+ * The pump, opened up the way it is built: one vertical shaft from the motor
+ * turns both the stirrer in the reservoir above and an eccentric in the
+ * housing. The eccentric pushes the plunger of the pump element, which is
+ * screwed into the side of the housing, and the plunger presses grease past a
+ * check valve and out. The relief valve sits on the element itself, and the
+ * line to the divider starts at the element.
+ *
+ * Seen from the side, what turns about a vertical shaft only moves left and
+ * right: the stirrer's arms shorten and lengthen (the far one fainter), and
+ * the eccentric slides to and fro.
+ */
+function Pump({ angle, pumping, relief, k }: { angle: number; pumping: boolean; relief: number; k: number }) {
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  const shaft = 80;
+  const swing = Math.cos(angle);
+  // Plunger back at the start and end of each turn, fully in halfway round.
+  const push = -5 * swing;
+  const plunger = r1(101 + push);
+  const venting = relief > 0;
+  const arm = (dir: 1 | -1) => {
+    const x = r1(shaft + dir * 40 * swing);
+    const near = dir * Math.sin(angle) >= 0;
+    return (
+      <path
+        key={dir}
+        d={`M${shaft} -34 H${x} V-68`}
+        fill="none"
+        stroke={ILL.steelDark}
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={near ? 1 : 0.45}
+      />
+    );
+  };
+  return (
+    <g>
+      {/* Reservoir: clear cylinder, two thirds full, with lid and filler cap */}
+      <rect x="30" y="-108" width="100" height="86" rx="6" fill="#ffffff" stroke={ILL.steelDark} strokeWidth="1.5" />
+      <path d="M31 -78 H129 V-23 H31 Z" fill={ILL.grease} opacity="0.75" />
+      <ellipse cx="80" cy="-78" rx="49" ry="5" fill={ILL.greaseLight} />
+      <line x1={shaft} y1="-22" x2={shaft} y2="-84" stroke={ILL.steelDark} strokeWidth="4" strokeLinecap="round" />
+      {arm(1)}
+      {arm(-1)}
+      <rect x="26" y="-116" width="108" height="10" rx="4" fill="#1d1d1d" />
+
+      {/* Housing, with a window on the eccentric and the back of the plunger */}
+      <rect x="22" y="-22" width="116" height="80" rx="8" fill="#1d1d1d" />
+      <text x="80" y={-3 + (k - 1) * 3} textAnchor="middle" fill="#ffffff" fontWeight="600" fontFamily="var(--font-inter)" fontSize={13 * k}>
+        Pumpe
+      </text>
+      <rect x="46" y="8" width="92" height="40" rx="4" fill={ILL.steelLight} />
+      <line x1={shaft} y1="8" x2={shaft} y2="48" stroke={ILL.steelDark} strokeWidth="6" />
+      <rect x={r1(shaft - 16 + push)} y="19" width="32" height="18" rx="3" fill={ILL.steelMid} stroke={ILL.steelDark} strokeWidth="1.2" />
+
+      {/* Relief valve, screwed into the element after the check valve. Vents upwards. */}
+      <rect x="183" y="-2" width="10" height="20" fill={ILL.steelMid} stroke={ILL.steelDark} strokeWidth="1" />
+      <rect x="178" y="-20" width="20" height="20" rx="3" fill={venting ? ILL.brand : ILL.steel} stroke={venting ? ILL.brand : ILL.steelDark} strokeWidth="1.5" className="transition-colors duration-300" />
+      <rect x="181" y="-26" width="14" height="6" rx="2" fill={ILL.brand} />
+
+      {/* Pump element: nut and barrel cut open, plunger, grease ahead of it, check valve */}
+      <rect x="138" y="14" width="12" height="28" rx="2" fill={ILL.steelMid} stroke={ILL.steelDark} strokeWidth="1.2" />
+      <rect x="150" y="17" width="54" height="22" rx="3" fill={ILL.steel} stroke={ILL.steelDark} strokeWidth="1.5" />
+      <rect x="138" y="23" width="66" height="10" fill={ILL.grease} />
+      <rect x={plunger} y="23.5" width="55" height="9" rx="1.5" fill="url(#divider-piston)" stroke={ILL.steelDark} strokeWidth="1.2" />
+      <rect x={r1(plunger - 5)} y="19" width="6" height="18" rx="1.5" fill={ILL.steelMid} stroke={ILL.steelDark} strokeWidth="1" />
+      <path d="M176 23 L180 28 L176 33" fill="none" stroke={ILL.steelDark} strokeWidth="1.5" />
+      <circle cx={pumping && Math.sin(angle) > 0 ? 184 : 182} cy="28" r="3.6" fill="#ffffff" stroke={ILL.steelDark} strokeWidth="1.2" />
+
+      {venting ? (
+        <g>
+          <circle cx="188" cy="-10" r="20" fill="none" stroke={ILL.brand} strokeWidth="2" opacity="0.6" className="motion-safe:animate-pulse" />
+          <ellipse cx="188" cy={-30 - 14 * relief} rx={4 + 7 * relief} ry={3 + 9 * relief} fill={ILL.grease} stroke={ILL.greaseDark} opacity={0.4 + 0.6 * relief} />
+          <circle cx={176 - 8 * relief} cy={-38 - 10 * relief} r={2 + 1.5 * relief} fill={ILL.greaseDark} opacity={relief} />
+          <circle cx={202 + 6 * relief} cy={-44 - 6 * relief} r={1.5 + 1.5 * relief} fill={ILL.greaseDark} opacity={relief} />
+        </g>
+      ) : null}
+      <text x="214" y={-6 + (k - 1) * 4} fill={venting ? ILL.brand : ILL.inkMuted} fontWeight="600" fontFamily="var(--font-inter)" fontSize={11 * k} className="transition-colors duration-300">
+        Overtrykksventil
+      </text>
+      <text x="148" y={54 + (k - 1) * 3} fill={ILL.inkMuted} fontWeight="600" fontFamily="var(--font-inter)" fontSize={11 * k}>
+        Pumpeelement
+      </text>
     </g>
   );
 }
@@ -133,7 +225,7 @@ export function DividerDemo() {
   } else if (s.relief === 0) {
     [step, status] = [1, "Utløp 3 er tett. Hele fordeleren står"];
   } else {
-    [step, status] = [2, "Overtrykksventilen på pumpen åpner"];
+    [step, status] = [2, "Overtrykksventilen på pumpeelementet åpner"];
   }
 
   // The live path: supply into the previous piston's bore, through its
@@ -154,7 +246,7 @@ export function DividerDemo() {
       <div ref={ref} className="overflow-hidden rounded-[20px] bg-white p-3 shadow-sm md:p-5">
         <DemoStatus tone={s.stalled ? "alarm" : pressurised ? "active" : "idle"} text={status} />
 
-        <svg viewBox="0 -56 600 386" role="img" aria-label={`Progressiv fordeler i snitt, forenklet: ${info.summary}`} className="block h-auto w-full">
+        <svg viewBox="0 -124 600 454" role="img" aria-label={`Progressiv fordeler i snitt, forenklet: ${info.summary}`} className="block h-auto w-full">
           <defs>
             <linearGradient id="divider-steel" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={ILL.steelLight} />
@@ -167,53 +259,7 @@ export function DividerDemo() {
             </linearGradient>
           </defs>
 
-          {/* The pump: reservoir with stirrer on top, pump body with its
-              element, then the relief valve on the outlet line and the gauge.
-              The valve is drawn and labelled all the time, and vents grease
-              upwards in red when the block stalls. */}
-          <g>
-            {/* Reservoir */}
-            <rect x="28" y="-40" width="84" height="46" rx="5" fill="#ffffff" stroke={ILL.steelDark} strokeWidth="1.5" />
-            <rect x="29.5" y="-20" width="81" height="25" fill={ILL.grease} opacity="0.9" />
-            <rect x="62" y="-47" width="16" height="7" rx="2" fill={ILL.steelMid} />
-            {/* Stirrer, turning while the pump runs */}
-            <line x1="70" y1="-40" x2="70" y2="6" stroke={ILL.steelDark} strokeWidth="2" />
-            <g transform={`rotate(${pressurised && !reduced ? Math.round((time / 12) % 360) : 20} 70 -6)`}>
-              <line x1="42" y1="-6" x2="98" y2="-6" stroke={ILL.steelDark} strokeWidth="3" strokeLinecap="round" />
-            </g>
-            {/* Pump body and element */}
-            <rect x="20" y="6" width="100" height="40" rx="6" fill="#1d1d1d" />
-            <rect
-              x={Math.round((96 + (pressurised && !reduced ? 5 * Math.sin(time / 90) : 0)) * 10) / 10}
-              y="14"
-              width="12"
-              height="24"
-              rx="2"
-              fill={pressurised ? ILL.grease : ILL.steelMid}
-              className="transition-colors duration-300"
-            />
-            <text x="58" y={31 + (k - 1) * 4} textAnchor="middle" fill="#ffffff" fontWeight="600" {...font}>
-              Pumpe
-            </text>
-          </g>
-
-          {/* Relief valve on the outlet line, venting upwards */}
-          <g>
-            <rect x="156" y="-6" width="12" height="26" fill={ILL.steelMid} />
-            <rect x="150" y="17" width="24" height="22" rx="3" fill={s.relief > 0 ? ILL.brand : ILL.steel} stroke={s.relief > 0 ? ILL.brand : ILL.steelDark} strokeWidth="1.5" className="transition-colors duration-300" />
-            <rect x="152" y="-12" width="20" height="7" rx="2" fill={ILL.brand} />
-            {s.relief > 0 ? (
-              <g>
-                <circle cx="162" cy="28" r="20" fill="none" stroke={ILL.brand} strokeWidth="2" opacity="0.6" className="motion-safe:animate-pulse" />
-                <ellipse cx="162" cy={-16 - 14 * s.relief} rx={4 + 7 * s.relief} ry={3 + 9 * s.relief} fill={ILL.grease} stroke={ILL.greaseDark} opacity={0.4 + 0.6 * s.relief} />
-                <circle cx={150 - 8 * s.relief} cy={-24 - 10 * s.relief} r={2 + 1.5 * s.relief} fill={ILL.greaseDark} opacity={s.relief} />
-                <circle cx={176 + 6 * s.relief} cy={-30 - 6 * s.relief} r={1.5 + 1.5 * s.relief} fill={ILL.greaseDark} opacity={s.relief} />
-              </g>
-            ) : null}
-            <text x="180" y={-4 + (k - 1) * 2} fill={s.relief > 0 ? ILL.brand : ILL.inkMuted} fontWeight="600" fontFamily="var(--font-inter)" fontSize={11 * k} className="transition-colors duration-300">
-              Overtrykksventil
-            </text>
-          </g>
+          <Pump angle={reduced ? 0.6 : (s.run / MOVE_MS) * 2 * Math.PI} pumping={pressurised} relief={s.relief} k={k} />
 
           {/* The block: three sections, one bore each */}
           <rect x="110" y="66" width="380" height="250" rx="10" fill="url(#divider-steel)" stroke={ILL.steelDark} strokeWidth="2" />
@@ -232,7 +278,7 @@ export function DividerDemo() {
           )}
 
           {/* Pressure gauge on the pump line */}
-          <g transform="translate(222 28)">
+          <g transform="translate(256 28)">
             <circle r="13" fill="#ffffff" stroke={ILL.steelDark} strokeWidth="2" />
             <path d="M9.2 -9.2 A13 13 0 0 1 9.2 9.2" fill="none" stroke={ILL.brand} strokeWidth="3" />
             <line
@@ -327,7 +373,7 @@ export function DividerDemo() {
               <g>
                 <rect x={end} y={BORES[0] - 3} width={490 - end} height="6" fill={ILL.steelMid} />
                 <rect x="490" y={BORES[0] - 4} width={Math.round((8 + STROKE * s.pos[0] * 0.4) * 10) / 10} height="8" rx="2" fill={ILL.brand} />
-                <text x="494" y={BORES[0] - 12} fill={ILL.brand} fontWeight="600" fontFamily="var(--font-inter)" fontSize={11 * k}>
+                <text x={small ? 599 : 494} textAnchor={small ? "end" : "start"} y={BORES[0] - 12} fill={ILL.brand} fontWeight="600" fontFamily="var(--font-inter)" fontSize={11 * k}>
                   Indikatorstift
                 </text>
               </g>
