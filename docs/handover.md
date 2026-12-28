@@ -179,7 +179,7 @@ search palette (deviations 6-9 below; spec `docs/superpowers/specs/2026-09-18-pr
     `lib/brannslukking.ts` plus the section intros in
     `app/(site)/brannslukking/page.tsx` and the three `ProtegaBand` calls.
     Claims worth a second look against what Protega will stand behind:
-    **"100 % mekanisk"**, **"10 år driftslevetid"** (Mining brochure),
+    **"utløses mekanisk"**, **"10 år driftslevetid"** (brochures, see 21),
     **CE · R107 · ISO 9001** (training, "in place today"), the
     **flashpoint/autoignition figures** (Diesel 55/225, motorolje 205/315,
     girolje 200/390 °C — training), the **"Turbo og eksos" band drawn from
@@ -192,7 +192,7 @@ search palette (deviations 6-9 below; spec `docs/superpowers/specs/2026-09-18-pr
     requirement — add them only if Protega confirms they may be used.
 16. **Photos on `/brannslukking` (Hlynur).** From the ELBA brand folder
     (`skron-clanker/elba/ELBA - Brand Folder/Photos and Media`, incl. "Our
-    segments" and one "People" shot — the montør photo in "Ett verkstedbesøk",
+    segments" and one "People" shot — the montør photo in "Montert av ELBA",
     back to camera, no name or customer shown) and Protega's own installation
     and product photos (OneDrive `Leverandør ressurser/Protega/Installasjons
     bilder`, `Downloads/ELBA/.../Marketing images`). Resized to WebP in
@@ -262,34 +262,15 @@ search palette (deviations 6-9 below; spec `docs/superpowers/specs/2026-09-18-pr
     line. Product photos are Kytola's, cut out of the datasheets
     (`public/images/flowmetere/`); hero is "Our segments/paper-cellulose",
     montør is "People/Sondre Borregaard2" (face in profile — swap if not
-    cleared). Claims to confirm: **"over 20 år" with Kytola** (customer folders
-    go back to 2000), **"Ifølge Kytola kan én unngått lagerskade betale hele
-    overvåkingssystemet"** (kytola.com), the **demo's cold-oil over-reading on
-    variable-area meters** (5,2 vs 4,0 L/min — illustrative, the datasheets
-    only say VA meters are sized for operating viscosity), and that ELBA
-    sources **parts for older Kytola models**.
+    cleared). Since the 2026-12 review the copy is neutral on the liquid and
+    puts water first (see 21). Claims to confirm: **"over 20 år" with
+    Kytola** (customer folders go back to 2000) and that ELBA sources **parts
+    for older Kytola models**. The demo's flow figures are illustrative.
 20. **The 2026-11 preview review (Hlynur, VALA comments 1–17 on the
-    elba.no preview).** Fourteen are dealt with on this branch; each commit
-    names its numbers. Still for Hlynur:
-    - **VALA #9, icons on the three agent cards** ("Riktig middel for
-      risikoen", `AGENTS` in `lib/brannslukking.ts`) was asked as a
-      question and is not done. If yes: the cards are `FeatureCard` without
-      an image; the brand folder has no powder/gas/foam glyphs, so they would
-      be three new hand-drawn icons in `components/icons.tsx`.
-    - **VALA #11, "utviklet for 10 års driftslevetid"** (`REASONS`,
-      "Bygget for krevende miljøer"): is the ten years Protega's design life
-      (the Mining brochure says so, see 15) or only the ten-year hydrostatic
-      test of the cylinder? Left as is until Protega answers.
-    - **The same-visit pitch** was taken out where #13 and #15 pointed (the
-      Montering step, "Montert av ELBA", the page intro, the steps heading
-      and the band on `/anlegg`). Three places still say it, untouched
-      because they were not commented on: the FAQ "Kan det monteres samtidig
-      med sentralsmøring?", the "Montert sammen med sentralsmøringen" point
-      under "Maskineier og entreprenør" (`AUDIENCES`), and "Montert sammen
-      med smøringen" in the home-page band. Say if they should go too.
+    elba.no preview).** All dealt with; each commit names its numbers. Notes:
     - **`/industri`'s monitoring sections** (#16, `lib/industri.ts`) name
-      Kytölä and Assalub Lubemon on Hlynur's instruction. The product facts
-      are general (a Kytölä meter reads on its scale without power and can
+      Kytola and Assalub Lubemon on Hlynur's instruction. The product facts
+      are general (a Kytola meter reads on its scale without power and can
       carry an alarm limit or signal output; Lubemon measures the grease
       delivered to each point and alarms on deviation); confirm them against
       the makers' datasheets, and add model names if ELBA wants them.
@@ -300,6 +281,28 @@ search palette (deviations 6-9 below; spec `docs/superpowers/specs/2026-09-18-pr
     - **"Rør" became "slanger"** throughout `/anlegg`'s copy (#2), except
       the parts group "Koblinger og rør", whose catalogue links are rørender
       and the like.
+21. **The 2026-12 preview review (Hlynur, VALA comments 18–35).** All dealt
+    with. Decisions worth knowing:
+    - **#11, "10 års driftslevetid":** it is Protega's design life, not the
+      pressure test. The ELBA-branded Mining, CNC, Trucks, Wind and
+      Electrical cabinets brochures say "Utviklet for en driftslevetid på 10 år";
+      the ten-year hydrostatic test is a separate requirement in the manual.
+    - **#18, sideways scroll on phones:** the `sr-only` "Ja"/"Nei" labels are
+      absolutely positioned and escaped the table's scroll box. Any
+      `overflow-x-auto` wrapper around a table needs `relative`.
+    - **#24, "uten strøm":** the page now says the system *utløses mekanisk*;
+      nødknapp, varsling, motorstopp and varsellys are named as add-ons that
+      use power.
+    - **#27, "ikke korrosivt" in the comparison table:** Protega yes (its
+      sales training and brochures), håndslukker "Varierer" (depends on the
+      powder), sprinkler no (water rusts bare steel). The last two are ours,
+      not Protega's; change them in `COMPARISON` if ELBA disagrees.
+    - **#28:** nobody visits ELBA's workshop, so "verkstedbesøk" is gone and
+      the copy says montering hos kunden eller ute i felt.
+    - **#31, #33, #35, oil on `/flowmetere`:** the variable-area demo now runs
+      on tetningsvann to a pump, the oval gear one on oil to a bearing.
+    - **Dashes:** none in sentences on the new pages. "4–20 mA" and
+      "30–1000 cSt" keep the short dash that Norwegian uses for ranges (#19).
 
 ---
 
