@@ -29,21 +29,27 @@ export const SERVICE_CARDS: ServiceCard[] = [
     text: "Automatisk brannslukking fra Protega Solutions",
     image: { src: "/images/brannslukking/motorrom-ror.webp", alt: "", width: 1200, height: 1600 },
   },
+  // New service page (Kytola Instruments), not on live.
+  {
+    href: "/flowmetere",
+    heading: "Flowmetere",
+    text: "Flowmetere for vann, olje og andre væsker",
+    image: { src: "/images/flowmetere/montor.webp", alt: "", width: 1200, height: 1600 },
+  },
 ];
 
 type ServiceCardsGridProps = { className?: string };
 
 /**
- * The whole-card-is-a-link "Anlegg / Industri" grid — shared by the home
+ * The whole-card-is-a-link service grid — shared by the home
  * page's "Våre tjenester" section and /tjenester (which reuses the identical
  * cards with no extra heading around them, per
- * docs/reference/tjenester.desktop.jpg). With two cards instead of live's
- * three, each card takes half of the content band rather than live's fixed
- * 387px width (approved deviation from live).
+ * docs/reference/tjenester.desktop.jpg). Four cards: one row on desktop, two
+ * by two on tablets.
  */
 export function ServiceCardsGrid({ className }: ServiceCardsGridProps) {
   return (
-    <div className={`grid gap-6 md:grid-cols-2 lg:grid-cols-3${className ? ` ${className}` : ""}`}>
+    <div className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-4${className ? ` ${className}` : ""}`}>
       {SERVICE_CARDS.map((service) => (
         <Link key={service.href} href={service.href} className="group block h-full">
           <FeatureCard heading={service.heading} text={service.text} image={service.image} headingTag="h5" />
