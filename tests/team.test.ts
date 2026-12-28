@@ -8,6 +8,7 @@ describe("team", () => {
       "H. Isak Vilmundarson", "Christoffer Iversen", "Sondre Hovde Bamrud", "Mantas Jokubaitis", "Simen Kvernstad", "Eva Hansen",
     ]);
     for (const m of team) { expect(m.role).toBeTruthy(); if (m.email) expect(m.email).toMatch(/@elba\.no$/); expect(m.image.src).toMatch(/^\/images\/om-oss\//); }
-    expect(team.find((m) => m.name === "Christoffer Iversen")?.phone).toBe("776 4836");
+    // Christoffer's phone (scraped "776 4836") was wrong and was removed; no card shows a phone now.
+    expect(team.every((m) => !m.phone)).toBe(true);
   });
 });
