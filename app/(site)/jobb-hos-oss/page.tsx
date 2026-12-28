@@ -27,10 +27,10 @@ const WORK: FeatureTile[] = [
     tone: "red",
     heading: "Montering på anleggsmaskiner",
     paragraphs: [
-      "Du monterer sentralsmøreanlegg på gravemaskiner, hjullastere, dumpere og annet anleggsutstyr – både på nye maskiner og som ettermontering. Over 200 montasjer i året betyr at du får mye mengdetrening, raskt.",
+      "Du monterer sentralsmøreanlegg på gravemaskiner, hjullastere, dumpere og annet anleggsutstyr, både på nye maskiner og som ettermontering. Over 200 montasjer i året betyr at du får mye mengdetrening, raskt.",
     ],
   },
-  { type: "image", image: { src: "/images/anlegg/04-c08775a5.jpeg", alt: "ELBA-montør monterer smørerør på en gravemaskin", width: 626, height: 835 } },
+  { type: "image", image: { src: "/images/anlegg/04-c08775a5.jpeg", alt: "ELBA-montør monterer smøreslanger på en gravemaskin", width: 626, height: 835 } },
   { type: "image", image: { src: "/images/industri/07-a80a4311.jpeg", alt: "ELBA-montør på oppdrag i et industrianlegg", width: 626, height: 835 } },
   {
     type: "text",
@@ -43,9 +43,8 @@ const WORK: FeatureTile[] = [
 ];
 
 const WHO = [
-  "Mekanisk interessert og liker å skru",
-  "Fagbrev som mekaniker er et pluss – ikke et krav",
-  "Trives ute hos kunder, ikke bare på verkstedet",
+  "Liker å skru",
+  "Trives ute hos kunder",
   "Førerkort klasse B",
 ];
 
@@ -55,7 +54,7 @@ export default function JobbHosOss() {
       <PageHero
         image={{ src: "/images/home/06-d6adc654.jpeg", alt: "", width: 800, height: 742 }}
         title="Jobb hos oss"
-        subtitle="Vi ser etter montører som vil jobbe med maskiner – fra den minste minigraveren til Norges største produksjonsanlegg."
+        subtitle="Vi ser etter montører som vil jobbe med maskiner, fra den minste minigraveren til Norges største produksjonsanlegg."
         crumbs={[{ text: "Jobb hos oss" }]}
       />
 
@@ -64,7 +63,7 @@ export default function JobbHosOss() {
           <h2 className="text-center text-section font-semibold text-black md:text-section-lg">Bli montør i ELBA</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lead text-ink-muted md:text-lead-lg">
             ELBA har jobbet med sentralsmøring i {yearsInBusiness} år. Det er montørene våre som gjør jobben ute hos
-            kundene – og vi trenger flere av dem.
+            kundene, og vi trenger flere av dem.
           </p>
           <p className="mt-6 text-center">
             <a
@@ -86,7 +85,7 @@ export default function JobbHosOss() {
             <div>
               <h2 className="text-section font-semibold text-black md:text-section-lg">Hvem vi ser etter</h2>
               <p className="mt-4 text-lead text-ink-muted md:text-lead-lg">
-                Du trenger ikke kunne smøresystemer fra før. Det lærer du hos oss.
+                Fagbrev som mekaniker er et pluss, men ikke et krav. Smøresystemer lærer du hos oss.
               </p>
               <CheckList items={WHO} className="mt-8" />
             </div>
@@ -108,7 +107,7 @@ export default function JobbHosOss() {
           <h2 className="text-center text-section font-semibold text-black md:text-section-lg">Du starter ikke alene</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lead text-ink-muted md:text-lead-lg">
             Som ny går du sammen med en av våre erfarne montører, på ekte oppdrag fra første uke. Du lærer
-            systemene, maskinene og kundene underveis – og tar over mer etter hvert som du er klar for det.
+            systemene, maskinene og kundene underveis, og tar over mer etter hvert som du er klar for det.
           </p>
         </div>
       </Container>

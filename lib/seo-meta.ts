@@ -67,7 +67,7 @@ export const PAGE_META = {
   "/jobb-hos-oss": {
     title: "Jobb hos oss – montør i sentralsmøring | ELBA",
     description:
-      "Bli montør i ELBA: montering av sentralsmøreanlegg på anleggsmaskiner og service i industrien, med over 200 montasjer i året. Fagbrev er et pluss, ikke et krav – søk på to minutter.",
+      "Bli montør i ELBA: montering av sentralsmøreanlegg på anleggsmaskiner og service i industrien, med over 200 montasjer i året. Fagbrev er et pluss, ikke et krav. Søk på to minutter.",
     path: "/jobb-hos-oss",
   },
   "/kontakt-oss": {
