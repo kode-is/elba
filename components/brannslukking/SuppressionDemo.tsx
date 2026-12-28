@@ -32,7 +32,7 @@ const STEP_OF: Record<Phase, number> = { watch: 0, fire: 0, burst: 1, discharge:
 const STATUS: Record<Phase, string> = {
   watch: "Trykksatt og klar",
   fire: "Brann",
-  burst: "Røret sprekker – trykket faller",
+  burst: "Røret sprekker og trykket faller",
   discharge: "Slukker",
   out: "Brannen er slukket",
 };

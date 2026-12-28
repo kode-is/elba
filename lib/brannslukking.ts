@@ -51,7 +51,7 @@ export const SEGMENTS: Segment[] = [
     icon: "/images/icons/segments/anlegg.svg",
     photo: "/images/brannslukking/segmenter/anlegg.webp",
     machines: "Gravemaskiner, hjullastere, dumpere og borerigger",
-    protects: "Motorrom, hydraulikk, turbo og eksos – der fett og olje møter varme flater.",
+    protects: "Motorrom, hydraulikk, turbo og eksos, der fett og olje møter varme flater.",
   },
   {
     name: "Landbruk",
@@ -65,7 +65,7 @@ export const SEGMENTS: Segment[] = [
     icon: "/images/icons/segments/gjenvinning.svg",
     photo: "/images/brannslukking/segmenter/gjenvinning.webp",
     machines: "Kvernere, sorteringslinjer og materialhåndtering",
-    protects: "Motorstyring, drivverk og hydraulikk – blant de mest brannutsatte maskinene som finnes.",
+    protects: "Motorstyring, drivverk og hydraulikk på noen av de mest brannutsatte maskinene som finnes.",
   },
   {
     name: "Sagbruk",
@@ -79,7 +79,7 @@ export const SEGMENTS: Segment[] = [
     icon: "/images/icons/segments/maritim.svg",
     photo: "/images/brannslukking/segmenter/maritim.webp",
     machines: "Fartøy, havnekraner og havneutstyr",
-    protects: "Maskinrom, generatorer og el-tavler – også når fartøyet ligger ubemannet.",
+    protects: "Maskinrom, generatorer og el-tavler, også når fartøyet ligger ubemannet.",
   },
   {
     name: "Metall",
@@ -110,8 +110,8 @@ export const AUDIENCES: Audience[] = [
   {
     who: "Maskineier og entreprenør",
     heading: "Hold maskinen i drift",
-    text: "En motorbrann kan bety uker uten maskin – eller at den må vrakes. Automatisk slukking stopper brannen før den får tak.",
-    points: ["Sikkerhet for fører og folk rundt maskinen", "Dokumentert brannvern til forsikring og anbud", "Montert sammen med sentralsmøringen"],
+    text: "En motorbrann kan bety uker uten maskin, eller at den må vrakes. Automatisk slukking stopper brannen før den får tak.",
+    points: ["Sikkerhet for fører og folk rundt maskinen", "Dokumentert brannvern til forsikring og anbud", "Montert hos deg eller ute i felt"],
   },
   {
     who: "Forhandler",
@@ -123,7 +123,7 @@ export const AUDIENCES: Audience[] = [
     who: "Industri",
     heading: "Trygg ubemannet drift",
     text: "CNC-maskiner, el-skap og filteranlegg går ofte natt og helg uten folk til stede. Systemet vokter dem døgnet rundt.",
-    points: ["Rene slukkemidler uten rester på elektronikk", "Kort opprydding – produksjonen er raskt i gang", "Servicekontrakt med inspeksjonssertifikat"],
+    points: ["Rene slukkemidler uten rester på elektronikk", "Kort opprydding, så produksjonen er raskt i gang", "Servicekontrakt med inspeksjonssertifikat"],
   },
 ];
 
@@ -148,7 +148,7 @@ export const SYSTEMS: Record<
     steps: [
       { heading: "Overvåker", text: "Et trykksatt polymerrør legges mellom komponentene i skapet og videre inn i neste skap. Ett system kan dekke flere skap." },
       { heading: "Sprekker", text: "Når flammen treffer røret, sprekker det, og trykket faller momentant." },
-      { heading: "Slukker", text: "Slukkemiddelet strømmer ut gjennom åpningen – akkurat der brannen er." },
+      { heading: "Slukker", text: "Slukkemiddelet strømmer ut gjennom åpningen, akkurat der brannen er." },
     ],
     bestFor: ["El-skap og tavler", "CNC-maskiner", "Ladestasjoner", "Kabelbroer og serverrack"],
   },
@@ -164,41 +164,50 @@ export const SYSTEMS: Record<
   },
 };
 
-export const AGENTS = [
+export const AGENTS: { name: string; icon: "powder" | "gas" | "foam"; text: string }[] = [
   {
     name: "ABC-pulver",
-    text: "Protegas standard for kjøretøy, maskiner og industri, for brannklasse A, B og C. Slår ned flammene raskt, tåler frost og vær og er ikke-ledende og ikke-etsende.",
+    icon: "powder",
+    text: "Protegas standard for kjøretøy, maskiner og industri, for brannklasse A, B og C. Slår ned flammene raskt, tåler frost og vær og er verken strømledende eller korrosivt.",
   },
   {
     name: "Rent slukkemiddel (FK-5-1-12)",
-    text: "Lagres flytende og utløses som gass, og etterlater ingen rester. Ikke-ledende og uten ozonnedbrytende potensial – riktig for el-skap, CNC og elektronikk.",
+    icon: "gas",
+    text: "Lagres flytende og utløses som gass, og etterlater ingen rester. Det leder ikke strøm og bryter ikke ned ozonlaget. Passer til el-skap, CNC og elektronikk.",
   },
   {
     name: "Fluorfritt skum",
-    text: "PFAS-fritt. Legger en film over drivstoffet som kveler brannen og hindrer gjenantenning – et miljøtilpasset valg for væskebranner.",
+    icon: "foam",
+    text: "PFAS-fritt. Legger en film over drivstoffet som kveler brannen og hindrer gjenantenning. Et miljøtilpasset valg for væskebranner.",
   },
 ];
 
-/** Protega vs. a handheld extinguisher vs. a sprinkler — Protega's sales training. */
-export const COMPARISON: { feature: string; protega: boolean; handheld: boolean; sprinkler: boolean }[] = [
+/**
+ * Protega vs. a handheld extinguisher vs. a sprinkler — Protega's sales
+ * training. A string is shown as is, where yes or no would be wrong: whether a
+ * handheld's agent is corrosive depends on the extinguisher (the training
+ * answers that Protega's own powder is not). Water rusts bare steel.
+ */
+export const COMPARISON: { feature: string; protega: boolean; handheld: boolean | string; sprinkler: boolean }[] = [
   { feature: "Virker uten at noen er til stede", protega: true, handheld: false, sprinkler: true },
   { feature: "Kan stoppe motoren automatisk", protega: true, handheld: false, sprinkler: false },
   { feature: "Slukker lokalt, ved kilden", protega: true, handheld: true, sprinkler: false },
   { feature: "Utløses ved første tegn til brann", protega: true, handheld: true, sprinkler: false },
   { feature: "Ingen vannskader", protega: true, handheld: true, sprinkler: false },
+  { feature: "Slukkemiddelet er ikke korrosivt", protega: true, handheld: "Varierer", sprinkler: false },
   { feature: "Beskytter døgnet rundt", protega: true, handheld: false, sprinkler: true },
 ];
 
 export const REASONS = [
-  { icon: ICONS.technical, heading: "Helautomatisk og mekanisk", text: "Ingen strøm, batteri eller programvare trengs for å utløse." },
+  { icon: ICONS.technical, heading: "Utløses mekanisk", text: "Systemet oppdager og slukker brannen uten strøm. Bare tillegg som nødknapp og varsling bruker strøm." },
   { icon: ICONS.reliability, heading: "Nesten ingen falske utløsninger", text: "Et deteksjonsrør laget for formålet, og utprøvd i felt." },
-  { icon: ICONS.professional, heading: "Bygget for krevende miljøer", text: "Kompakt og robust, utviklet for 10 års driftslevetid." },
+  { icon: ICONS.professional, heading: "Bygget for krevende miljøer", text: "Kompakt og robust, og utviklet for en driftslevetid på 10 år." },
   { icon: ICONS.components, heading: "Enkel ettermontering", text: "Passer både nye maskiner og maskinene du allerede har." },
   { icon: ICONS.sustainability, heading: "Lav totalkostnad", text: "Lite vedlikehold og lang levetid. Langt billigere enn én brann." },
   { icon: ICONS.expertise, heading: "Sertifisert", text: "CE-merket, R107-godkjent for buss og ADR-kjøretøy, og ISO 9001-sertifisert produksjon." },
 ];
 
-export const OPTIONS = ["Varsling i førerhytta", "Manuell utløsning", "Automatisk motorstopp", "Varsellys og sirene"];
+export const OPTIONS = ["Varsling i førerhytta", "Nødknapp for manuell utløsning", "Automatisk motorstopp", "Varsellys og sirene"];
 
 export const PROCESS = [
   {
@@ -211,7 +220,7 @@ export const PROCESS = [
   },
   {
     heading: "Montering",
-    text: "Våre egne montører installerer. Du får opplæring og full dokumentasjon.",
+    text: "Montørene våre kommer til deg og monterer hos dere eller ute i felt. Du får opplæring og full dokumentasjon.",
   },
   {
     heading: "Service og sertifikat",
@@ -237,17 +246,17 @@ export const FAQ_ITEMS = [
   {
     question: "Trenger systemet strøm eller batteri for å virke?",
     answer:
-      "Nei. Både det direkte og det indirekte systemet utløses helt mekanisk av trykkfallet i deteksjonsrøret. Varsling i førerhytta, manuell utløsning, motorstopp og varsellys med sirene kan kobles til som tillegg.",
+      "Ikke for å oppdage og slukke brannen. Både det direkte og det indirekte systemet utløses mekanisk av trykkfallet i deteksjonsrøret. Tillegg som nødknapp, varsling i førerhytta, motorstopp og varsellys med sirene bruker strøm.",
   },
   {
     question: "Kan det monteres samtidig med sentralsmøring?",
     answer:
-      "Ja, og det er ofte det smarteste. Maskinen står allerede inne hos oss eller forhandleren, og våre montører kjenner den fra før. Du sparer et ekstra verkstedbesøk og en ekstra dag uten maskin.",
+      "Ja. Montørene våre monterer begge deler. Vi kommer vanligvis til maskinen, enten den står hos dere, hos forhandleren eller ute i felt.",
   },
   {
     question: "Hvilket slukkemiddel bør vi velge?",
     answer:
-      "ABC-pulver er standard for kjøretøy og anleggsmaskiner. Rent slukkemiddel (FK-5-1-12) passer der det ikke skal bli rester, som i el-skap og CNC-maskiner. Bearbeider dere magnesium, aluminium eller titan som spon eller støv, trengs et eget D-pulver – vi hjelper dere å velge riktig.",
+      "ABC-pulver er standard for kjøretøy og anleggsmaskiner. Rent slukkemiddel (FK-5-1-12) passer der det ikke skal bli rester, som i el-skap og CNC-maskiner. Bearbeider dere magnesium, aluminium eller titan som spon eller støv, trengs et eget D-pulver. Vi hjelper dere å velge riktig.",
   },
   {
     question: "Hvor ofte må systemet kontrolleres?",

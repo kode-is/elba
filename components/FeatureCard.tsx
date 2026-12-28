@@ -1,10 +1,13 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { Img } from "@/lib/types";
 
 type FeatureCardProps = {
   heading: string;
   text: string;
   image?: Img;
+  /** Glyph for the site's red 55px badge above the heading (/brannslukking's agent cards). */
+  icon?: ReactNode;
   /**
    * Heading level for `heading`, so callers can match their own scrape's
    * level (the home page's and /tjenester's service cards are H5 —
@@ -24,7 +27,7 @@ type FeatureCardProps = {
  * (ArticleCard, ProductLinkList). Standing alone, as on /brannslukking's
  * agent cards, nothing happens on hover.
  */
-export function FeatureCard({ heading, text, image, headingTag = "h3" }: FeatureCardProps) {
+export function FeatureCard({ heading, text, image, icon, headingTag = "h3" }: FeatureCardProps) {
   const Heading = headingTag;
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
@@ -48,6 +51,11 @@ export function FeatureCard({ heading, text, image, headingTag = "h3" }: Feature
         </div>
       ) : null}
       <div className="p-6">
+        {icon ? (
+          <span aria-hidden="true" className="mb-5 flex h-[55px] w-[55px] items-center justify-center rounded-[10px] bg-brand text-white">
+            {icon}
+          </span>
+        ) : null}
         <Heading className="font-ui text-sub font-semibold text-black transition-colors md:text-sub-lg group-hover:text-brand">{heading}</Heading>
         <p className="mt-2 font-ui text-body text-ink-muted md:text-body-lg">{text}</p>
       </div>

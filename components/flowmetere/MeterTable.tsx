@@ -7,7 +7,7 @@ import { COMPARISON, METERS } from "@/lib/flowmetere";
  */
 export function MeterTable() {
   return (
-    <div className="overflow-x-auto rounded-[12px] bg-white">
+    <div className="relative overflow-x-auto rounded-[12px] bg-white">
       <table className="w-full min-w-[520px] border-collapse font-ui text-left text-cell">
         <caption className="sr-only">Flowmetere med variabelt areal sammenlignet med ovalhjulsmålere</caption>
         <thead className="bg-table-head">

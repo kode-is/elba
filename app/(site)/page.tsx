@@ -27,8 +27,8 @@ export default function Home() {
       <ProtegaBand
         className="pt-16 md:pt-24"
         heading="Nå beskytter vi maskinene dine mot brann også"
-        text="ELBA er forhandler og montør av automatisk brannslukking fra Protega Solutions. Samme kunder, samme maskiner, samme montører – nå med brannvern som slår inn av seg selv."
-        points={["Helt mekanisk, uten strøm", "Beskytter døgnet rundt", "Montert sammen med smøringen"]}
+        text="ELBA er forhandler og montør av automatisk brannslukking fra Protega Solutions. Systemet oppdager og slukker brannen av seg selv, også når ingen er ved maskinen."
+        points={["Utløses mekanisk", "Beskytter døgnet rundt", "Montert hos deg eller ute i felt"]}
       />
       <StepsSection />
       <ServicesSection />

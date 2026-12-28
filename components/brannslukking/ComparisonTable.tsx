@@ -1,7 +1,8 @@
 import { CheckIcon } from "@/components/icons";
 import { COMPARISON } from "@/lib/brannslukking";
 
-function Mark({ yes }: { yes: boolean }) {
+function Mark({ yes }: { yes: boolean | string }) {
+  if (typeof yes === "string") return <span className="text-ink-muted">{yes}</span>;
   return yes ? (
     <>
       <CheckIcon className="mx-auto h-5 w-5 text-brand" />
@@ -24,7 +25,7 @@ function Mark({ yes }: { yes: boolean }) {
  */
 export function ComparisonTable() {
   return (
-    <div className="overflow-x-auto rounded-[12px] bg-white">
+    <div className="relative overflow-x-auto rounded-[12px] bg-white">
       <table className="w-full min-w-[520px] border-collapse font-ui text-left text-cell">
         <caption className="sr-only">Protega sammenlignet med håndslukker og sprinkleranlegg</caption>
         <thead className="bg-table-head">

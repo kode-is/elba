@@ -14,6 +14,7 @@ import { TextureDivider } from "@/components/TextureDivider";
 import { Faq } from "@/components/Faq";
 import { ContactCta } from "@/components/ContactCta";
 import { BrandIcon } from "@/components/BrandIcon";
+import { FoamIcon, GasIcon, PowderIcon } from "@/components/icons";
 import { Sparks } from "@/components/brannslukking/Sparks";
 import { SegmentGrid } from "@/components/brannslukking/SegmentGrid";
 import { HeatScale } from "@/components/brannslukking/HeatScale";
@@ -56,6 +57,12 @@ const TILES: FeatureTile[] = [
   },
 ];
 
+const AGENT_ICONS = {
+  powder: <PowderIcon className="h-8 w-8" />,
+  gas: <GasIcon className="h-8 w-8" />,
+  foam: <FoamIcon className="h-8 w-8" />,
+};
+
 // The site's button: 10px radius, 20/30px padding, fades on hover.
 const BUTTON = "inline-flex items-center justify-center rounded-[10px] px-[30px] py-5 text-[16px] leading-[1.2] font-semibold transition";
 
@@ -73,8 +80,8 @@ export default function Brannslukking() {
       >
         <h1 className="text-[36px] leading-[1.2] font-semibold text-white md:text-[70px]">Brannslukking</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lead text-white/85 md:text-lead-lg">
-          Automatisk brannslukking for maskinene dine – helt mekanisk, uten strøm, døgnet rundt. Levert og montert av
-          ELBA, i samarbeid med {PROTEGA_NAME}.
+          Automatisk brannslukking for maskinene dine. Systemet utløses mekanisk og beskytter døgnet rundt. Levert og
+          montert av ELBA, i samarbeid med {PROTEGA_NAME}.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/kontakt-oss" className={`${BUTTON} bg-brand text-white hover:opacity-50`}>
@@ -107,7 +114,7 @@ export default function Brannslukking() {
         <Container>
           <h2 className="text-center text-section font-semibold text-black md:text-section-lg">Dine bransjer</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lead text-ink-muted md:text-lead-lg">
-            Bransjene vi har smurt i {yearsInBusiness} år, og det vi beskytter i hver av dem.
+            Se hvilke maskiner systemet passer til i din bransje, og hvor på maskinen det beskytter.
           </p>
           <div className="mt-14">
             <SegmentGrid />
@@ -123,8 +130,9 @@ export default function Brannslukking() {
           <div>
             <h2 className="text-section font-semibold text-black md:text-section-lg">Én lekkasje er nok</h2>
             <p className="mt-4 text-lead text-ink-muted md:text-lead-lg">
-              Drivstoff, olje og elektrisk utstyr sitter tett på varmen som kan antenne dem. Kortslutning, overoppheting
-              eller en sprukket hydraulikkslange mot en varm turbo – det er de vanligste årsakene til brann i maskiner.
+              Drivstoff, olje og elektrisk utstyr sitter tett på varmen som kan antenne dem. De
+              vanligste årsakene til brann i maskiner er kortslutning, overoppheting og sprukne hydraulikkslanger mot en
+              varm turbo.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {RISK_ZONES.map((z) => (
@@ -143,8 +151,8 @@ export default function Brannslukking() {
         <Container>
           <h2 className="text-center text-section font-semibold text-black md:text-section-lg">Oppdager, sprekker, slukker</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lead text-ink-muted md:text-lead-lg">
-            Et trykksatt deteksjonsrør legges gjennom risikosonene. Ingen elektronikk må virke for at systemet skal
-            utløse. Velg system og se forskjellen.
+            Et trykksatt deteksjonsrør legges gjennom risikosonene. Systemet utløses av trykkfallet når røret
+            sprekker, uten strøm. Velg system og se forskjellen.
           </p>
           <div className="mt-10">
             <SuppressionDemo />
@@ -162,7 +170,7 @@ export default function Brannslukking() {
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {AGENTS.map((a) => (
-              <FeatureCard key={a.name} heading={a.name} text={a.text} />
+              <FeatureCard key={a.name} heading={a.name} text={a.text} icon={AGENT_ICONS[a.icon]} />
             ))}
           </div>
         </div>
@@ -175,8 +183,8 @@ export default function Brannslukking() {
             <div>
               <h2 className="text-section font-semibold text-black md:text-section-lg">Mer enn et brannslukningsapparat</h2>
               <p className="mt-4 text-lead text-ink-muted md:text-lead-lg">
-                Et håndapparat forutsetter at noen ser brannen og rekker frem til den. Protega trenger ingen – det slukker
-                selv, døgnet rundt, og kan stoppe motoren samtidig.
+                Et håndapparat forutsetter at noen ser brannen og rekker frem til den. Protega slukker
+                av seg selv, døgnet rundt, og kan stoppe motoren samtidig.
               </p>
             </div>
             <ComparisonTable />
@@ -219,7 +227,7 @@ export default function Brannslukking() {
         </div>
       </Container>
 
-      {/* One workshop visit */}
+      {/* From survey to certificate */}
       <section className="bg-surface py-14 md:py-20">
         <Container>
           <h2 className="text-section font-semibold text-black md:text-section-lg">Fra kartlegging til sertifikat</h2>
@@ -244,7 +252,7 @@ export default function Brannslukking() {
           <ExperienceSection
             image={{ src: "/images/brannslukking/montor.webp", alt: "ELBA-montør på jobb hos en industrikunde", width: 1200, height: 1600 }}
             stats={[
-              { value: "30 år", label: "Erfaring" },
+              { value: `${yearsInBusiness} år`, label: "Erfaring" },
               { value: "200+", label: "Montasjer i året" },
             ]}
             heading="Montert av ELBA"
@@ -269,14 +277,14 @@ export default function Brannslukking() {
           </div>
           <ul className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
             {GALLERY.map((g) => (
-              <li key={g.src} className="group relative mb-6 break-inside-avoid overflow-hidden rounded-[20px]">
+              <li key={g.src} className="relative mb-6 break-inside-avoid overflow-hidden rounded-[20px]">
                 <Image
                   src={g.src}
                   alt={g.caption}
                   width={g.width}
                   height={g.height}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="h-auto w-full transition duration-700 group-hover:scale-105"
+                  className="h-auto w-full"
                 />
                 <p className="absolute bottom-4 left-4 rounded-[10px] bg-brand px-4 py-2 font-ui text-[14px] font-semibold text-white">
                   {g.caption}

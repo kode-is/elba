@@ -13,14 +13,14 @@ export function SegmentGrid() {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {SEGMENTS.map((s) => (
-        <li key={s.name} className="group flex flex-col overflow-hidden rounded-[20px] bg-white shadow-sm">
+        <li key={s.name} className="flex flex-col overflow-hidden rounded-[20px] bg-white shadow-sm">
           <div className="relative aspect-[387/300] overflow-hidden">
             <Image
               src={s.photo}
               alt=""
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition duration-700 group-hover:scale-105"
+              className="object-cover"
             />
           </div>
           <div className="relative flex-1 p-6 pt-10">
