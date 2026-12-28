@@ -31,13 +31,13 @@ export const PAGE_META = {
   "/tjenester": {
     title: "Tjenester – sentralsmøring for anlegg og industri | ELBA",
     description:
-      "ELBA dimensjonerer, leverer, monterer og servicerer sentralsmøreanlegg for anleggsmaskiner og norsk industri – i tillegg til flowmetere fra Kytola og automatisk brannslukking fra Protega. Send en forespørsel og få fast pris.",
+      "ELBA dimensjonerer, leverer, monterer og servicerer sentralsmøreanlegg for anleggsmaskiner og norsk industri, i tillegg til flowmetere fra Kytola og automatisk brannslukking fra Protega. Send en forespørsel og få fast pris.",
     path: "/tjenester",
   },
   "/anlegg": {
     title: "Sentralsmøring til anleggsmaskiner | ELBA",
     description:
-      "Progressiv sentralsmøring for gravemaskiner, hjullastere og dumpere – på nye maskiner og som ettermontering. Fordelerne gir hvert smørepunkt sin dose mens maskinen går. Levert og montert av ELBA.",
+      "Progressiv sentralsmøring for gravemaskiner, hjullastere og dumpere, på nye maskiner og som ettermontering. Fordelerne gir hvert smørepunkt sin dose mens maskinen går. Levert og montert av ELBA.",
     path: "/anlegg",
   },
   "/industri": {
@@ -47,15 +47,15 @@ export const PAGE_META = {
     path: "/industri",
   },
   "/brannslukking": {
-    title: "Automatisk brannslukking for maskiner – Protega | ELBA",
+    title: "Automatisk brannslukking fra Protega for maskiner | ELBA",
     description:
-      "ELBA leverer og monterer automatisk brannslukking fra Protega Solutions for anleggsmaskiner, landbruk, gjenvinning, transport, maritim og industri. Helt mekanisk, uten strøm, døgnet rundt.",
+      "ELBA leverer og monterer automatisk brannslukking fra Protega Solutions for anleggsmaskiner, landbruk, gjenvinning, transport, maritim og industri. Utløses mekanisk og beskytter døgnet rundt.",
     path: "/brannslukking",
   },
   "/flowmetere": {
-    title: "Flowmetere og overvåking av oljesmøring – Kytola | ELBA",
+    title: "Kytola flowmetere for vann, olje og andre væsker | ELBA",
     description:
-      "ELBA leverer, monterer og servicerer flowmetere og overvåking av oljesmøring fra Kytola Instruments: ovalhjulsmålere, flowmetere med variabelt areal, KLD Smart og OVAL D2 for papir, metall og prosessindustri.",
+      "ELBA leverer, monterer og servicerer flowmetere fra Kytola Instruments for tetningsvann, kjølevann, olje og andre væsker. Målere med variabelt areal, ovalhjul og alarm for papir, metall og prosessindustri.",
     path: "/flowmetere",
   },
   "/etikk-og-ansvar": {

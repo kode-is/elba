@@ -102,7 +102,7 @@ export const siteJsonLd = {
         "Industriell smøring",
         "Automatisk brannslukking for anleggsmaskiner og industri",
         "Protega Solutions brannslukkingsanlegg",
-        "Flowmetere for oljesmøring",
+        "Flowmetere for vann, olje og andre væsker",
         "Overvåking av sirkulasjonssmøring",
         "Kytola Instruments flowmetere",
         "Central lubrication systems",

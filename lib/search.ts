@@ -55,7 +55,7 @@ const PAGES: { title: string; href: string; keywords: string }[] = [
     title: "Flowmetere",
     href: "/flowmetere",
     keywords:
-      "kytola kytölä flowmeter flowmåler strømningsmåler mengdemåler oljesmøring sirkulasjonssmøring oljesirkulasjon ovalhjul oval gear variabelt areal rotameter sr1 2950 srx vex v smart k smart kld smart oval d2 slm tetningsvann oilcol papirmaskin valseverk modbus",
+      "kytola kytölä flowmeter flowmåler strømningsmåler mengdemåler vann væske kjølevann spylevann olje oljesmøring sirkulasjonssmøring oljesirkulasjon ovalhjul oval gear variabelt areal rotameter sr1 2950 srx vex v smart k smart kld smart oval d2 slm tetningsvann oilcol papirmaskin valseverk modbus",
   },
   { title: "Produkter", href: "/produkter", keywords: "katalog sortiment deler varer art.nr. søk" },
   { title: "Artikler", href: "/artikler", keywords: "nyheter fagstoff blogg" },

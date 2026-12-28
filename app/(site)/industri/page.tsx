@@ -171,6 +171,14 @@ export default function Industri() {
                     </li>
                   ))}
                 </ul>
+                {m.link ? (
+                  <Link
+                    href={m.link.href}
+                    className="mt-auto inline-flex w-fit items-center pt-6 text-body font-semibold text-brand transition hover:underline md:text-body-lg"
+                  >
+                    {m.link.text}
+                  </Link>
+                ) : null}
               </div>
             ))}
           </div>
@@ -229,7 +237,7 @@ export default function Industri() {
       <ProtegaBand
         className="py-16 md:py-24"
         heading="Brannvern for ubemannet drift"
-        text="CNC-maskiner, el-skap og filteranlegg går natt og helg uten folk til stede. Protega oppdager og slukker brann på stedet – med rene slukkemidler som ikke skader elektronikken."
+        text="CNC-maskiner, el-skap og filteranlegg går natt og helg uten folk til stede. Protega oppdager og slukker brann på stedet, med rene slukkemidler som ikke skader elektronikken."
         points={["CNC og maskineringssentre", "El-skap og filterskap", "Service med inspeksjonssertifikat"]}
       />
 

@@ -21,7 +21,7 @@ export const metadata = pageMetadata(PAGE_META["/flowmetere"]);
 // The site's button: 10px radius, 20/30px padding, fades on hover.
 const BUTTON = "inline-flex items-center justify-center rounded-[10px] px-[30px] py-5 text-[16px] leading-[1.2] font-semibold transition";
 
-const INDUSTRY_ICONS = [ICONS.oil, ICONS.technical, ICONS.components];
+const INDUSTRY_ICONS = [ICONS.technical, ICONS.components, ICONS.oil];
 
 export default function Flowmetere() {
   return (
@@ -35,8 +35,8 @@ export default function Flowmetere() {
       >
         <h1 className="text-[36px] leading-[1.2] font-semibold text-white md:text-[70px]">Flowmetere</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lead text-white/85 md:text-lead-lg">
-          Vit at oljen kommer frem – til hvert lager og hvert gir. Flowmetere og overvåking av oljesmøring fra{" "}
-          {KYTOLA_NAME}, levert, montert og servicert av ELBA.
+          Se at riktig mengde kommer frem. Flowmetere for vann, olje og andre væsker fra {KYTOLA_NAME}, levert, montert
+          og servicert av ELBA.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/kontakt-oss" className={`${BUTTON} bg-brand text-white hover:opacity-50`}>
@@ -51,11 +51,11 @@ export default function Flowmetere() {
       {/* The problem */}
       <Container narrow>
         <div className="pt-12 pb-6 md:pt-16">
-          <h2 className="text-center text-section font-semibold text-black md:text-section-lg">Pumpen går. Men får lageret olje?</h2>
+          <h2 className="text-center text-section font-semibold text-black md:text-section-lg">Pumpen går. Men kommer væsken frem?</h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-lead text-ink-muted md:text-lead-lg">
-            I et sirkulasjonsanlegg kan én tett sil eller en feilstilt ventil la et lager gå tørt mens resten av maskinen
-            går som normalt. Et flowmeter på hvert smørepunkt viser at oljen faktisk kommer frem – og slår alarm før
-            lageret tar skade. Ifølge Kytola kan én unngått lagerskade betale hele overvåkingssystemet.
+            En tett sil eller en feilstilt ventil kan stoppe strømmen til ett punkt mens resten av anlegget går som
+            normalt. Et flowmeter viser hvor mye som går gjennom linjen, enten det er tetningsvann, kjølevann eller olje,
+            og kan gi alarm når mengden blir for lav.
           </p>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {INDUSTRIES.map((industry, i) => (
@@ -78,8 +78,8 @@ export default function Flowmetere() {
         <Container>
           <h2 className="text-center text-section font-semibold text-black md:text-section-lg">To måter å måle på</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lead text-ink-muted md:text-lead-lg">
-            Kytola lager begge måleprinsippene for oljesmøring. Velg prinsipp og se hva som skjer ved kald oppstart og
-            når en sil tetter seg.
+            Variabelt areal brukes mest til vann og andre væsker, ovalhjul til olje. Velg måler og se hva som skjer i
+            drift og når en sil tetter seg.
           </p>
           <div className="mt-10">
             <FlowDemo />
@@ -93,8 +93,8 @@ export default function Flowmetere() {
           <div>
             <h2 className="text-section font-semibold text-black md:text-section-lg">Variabelt areal eller ovalhjul?</h2>
             <p className="mt-4 text-lead text-ink-muted md:text-lead-lg">
-              Variabelt areal er enkelt, rimelig og lett å lese av. Ovalhjul måler riktig uansett temperatur og kan tas
-              ut til service uten å stoppe smøringen. Mange anlegg bruker begge – vi hjelper deg å velge per punkt.
+              Variabelt areal er enkelt, rimelig og lett å lese av, og passer til det meste. Ovalhjul er laget for olje
+              og måler riktig uansett temperatur. Mange fabrikker bruker begge, og vi hjelper deg å velge for hvert punkt.
             </p>
           </div>
           <MeterTable />
@@ -106,8 +106,8 @@ export default function Flowmetere() {
         <Container>
           <h2 className="text-section font-semibold text-black md:text-section-lg">Sortimentet</h2>
           <p className="mt-4 max-w-3xl text-lead text-ink-muted md:text-lead-lg">
-            Fra ett enkelt smørepunkt til en oljesentral med hundrevis av punkter. Utvalget under er det vi leverer
-            mest av – vi skaffer hele {KYTOLA_NAME}-sortimentet.
+            Fra én enkelt måler til målestasjoner med mange punkter. Vi skaffer hele sortimentet fra {KYTOLA_NAME}, også
+            modeller som ikke er vist her.
           </p>
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {PRODUCTS.map((p) => (
@@ -170,12 +170,12 @@ export default function Flowmetere() {
             image={{ src: "/images/flowmetere/montor.webp", alt: "ELBA-montør klargjør utstyr i en prosessfabrikk", width: 1200, height: 1600 }}
             stats={[
               { value: "20+ år", label: "Med Kytola" },
-              { value: "1–64", label: "Punkter per stasjon" },
+              { value: "64", label: "Punkter på én stasjon" },
             ]}
             heading="Satt opp av ELBA"
             paragraphs={[
-              "Vi har levert Kytola til norske papirfabrikker i over 20 år – fra enkeltmålere til hele oljesentraler med overvåking av hvert smørepunkt.",
-              "Den samme montøren som kjenner sentralsmøringen din, setter alarmgrensene, kobler målestasjonen til styresystemet og kommer tilbake når noe skal overhales.",
+              "Vi har levert Kytola til norske papirfabrikker i over 20 år, fra enkeltmålere til komplette målestasjoner.",
+              "Montørene våre setter alarmgrensene, kobler målerne til styresystemet og kommer tilbake når noe skal overhales.",
             ]}
             linkText="Om oss"
             linkHref="/om-oss"

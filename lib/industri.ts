@@ -2,10 +2,10 @@
 // page is scraped from the old site (docs/scrape/industri.json); these
 // sections are new, written on Hlynur's review note that the page needs far
 // more on monitoring: not only digital, but measuring instruments, above
-// all Kytölä flow meters and Assalub Lubemon.
+// all Kytola flow meters and Assalub Lubemon.
 //
 // House style as lib/sentralsmoring.ts: plain statements, one term per
-// thing (overvåking, smørepunkt, fordeler, mengdemåler, syklusbryter,
+// thing (overvåking, smørepunkt, fordeler, flowmeter, syklusbryter,
 // indikatorstift, overtrykksventil), no slogans, no dashes in lists. The
 // product facts are kept general; docs/handover.md lists what ELBA should
 // confirm against the makers' datasheets.
@@ -17,15 +17,18 @@ export type MonitoringMethod = {
   points: string[];
   /** Brand-folder icon (public/images/icons/brand/). */
   icon: string;
+  /** The service page that says more, where there is one. */
+  link?: { text: string; href: string };
 };
 
 export const MONITORING_METHODS: MonitoringMethod[] = [
   {
     eyebrow: "Måleinstrument for olje",
-    heading: "Kytölä mengdemålere",
-    text: "Til sirkulasjonssmøring og oljesmurte lagre leverer vi mengdemålere fra Kytölä. Måleren sitter i oljelinjen til hvert smørested og viser mengden rett på skalaen, så operatøren ser med et blikk at hvert lager får oljen sin.",
+    heading: "Kytola flowmetere",
+    text: "Til sirkulasjonssmøring og oljesmurte lagre leverer vi flowmetere fra Kytola. Måleren sitter i oljelinjen til hvert smørested og viser mengden rett på skalaen, så operatøren ser med et blikk at hvert lager får oljen sin.",
     points: ["Avlesning på stedet, uten strøm", "Alarmgrense for lav mengde", "Signalutgang til PLS eller SCADA"],
     icon: "olje",
+    link: { text: "Se flowmetere for vann, olje og andre væsker →", href: "/flowmetere" },
   },
   {
     eyebrow: "Måleinstrument for fett",
@@ -37,7 +40,7 @@ export const MONITORING_METHODS: MonitoringMethod[] = [
   {
     eyebrow: "Analog overvåking",
     heading: "Indikatorer ute på anlegget",
-    text: "Indikatorstiften på fordeleren viser at syklusen går, overtrykksventilen varsler lokalt når et punkt er tett, og manometeret viser trykket i linjen. Enkle deler som virker uten strøm og nett, og som en operatør leser på runden sin.",
+    text: "Indikatorstiften på en progressiv fordeler viser at syklusen går, overtrykksventilen varsler lokalt når et punkt er tett, og manometeret viser trykket i linjen. Enkle deler som virker uten strøm og nett, og som en operatør leser på runden sin.",
     points: ["Indikatorstift på hver fordeler", "Overtrykksventil på pumpen", "Manometer og nivåglass"],
     icon: "palitelighet",
   },
@@ -57,7 +60,7 @@ export const MONITORING_TABLE = {
     ["Pumpe", "Går eller står, nivå i beholderen, trykk ut", "Pumpens styring, nivåvakt, trykkbryter"],
     ["Fordeler", "At hver syklus blir fullført", "Syklusbryter eller indikatorstift"],
     ["Smørepunkt, fett", "Mengden som kommer frem til hvert punkt", "Assalub Lubemon"],
-    ["Smørested, olje", "Oljemengden i hver linje", "Kytölä mengdemåler"],
+    ["Smørested, olje", "Oljemengden i hver linje", "Kytola flowmeter"],
     ["Hele anlegget", "Status, varsler og historikk på tvers av linjer", "Digital overvåking med portal"],
   ],
 };
@@ -66,12 +69,12 @@ export const FAQ_ITEMS = [
   {
     question: "Kan overvåkingen kobles til styresystemet vårt?",
     answer:
-      "Ja. Syklusbrytere, trykkbrytere og nivåvakter gir et signal som går rett inn på PLS. Kytölä-målere leveres med signalutgang, og Lubemon har egen enhet som snakker med PLS eller SCADA. Vi avklarer grensesnittet med automasjonsleverandøren deres.",
+      "Ja. Syklusbrytere, trykkbrytere og nivåvakter gir et signal som går rett inn på PLS. Kytola-målere leveres med signalutgang, og Lubemon har egen enhet som snakker med PLS eller SCADA. Vi avklarer grensesnittet med automasjonsleverandøren deres.",
   },
   {
     question: "Trenger måleinstrumentene strøm?",
     answer:
-      "Ikke for å vise. En Kytölä mengdemåler leser du rett på skalaen, og indikatorstift, manometer og overtrykksventil virker alltid. Strøm trengs først når målingen skal sendes videre som signal eller varsel.",
+      "Ikke for å vise. Et Kytola flowmeter leser du rett på skalaen, og indikatorstift, manometer og overtrykksventil virker alltid. Strøm trengs først når målingen skal sendes videre som signal eller varsel.",
   },
   {
     question: "Kan vi ettermontere overvåking på anlegget vi har?",
